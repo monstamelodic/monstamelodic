@@ -172,7 +172,9 @@ if (discordButtons.length) {
     </div>`;
   document.body.append(modal);
   let returnFocus = null;
-  let invitationShown = false;
+  let invitationSeen = false;
+  const markSeen = () => { invitationSeen = true; };
+  const wasSeen = () => invitationSeen;
   const close = () => {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
@@ -181,7 +183,7 @@ if (discordButtons.length) {
   };
   const open = (trigger) => {
     clearTimeout(invitationTimer);
-    invitationShown = true;
+    markSeen();
     returnFocus = trigger || document.activeElement;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -190,12 +192,12 @@ if (discordButtons.length) {
   };
   // Start the home-page invitation only after a visitor interacts; once per page load.
   let invitationTimer;
-  if (document.querySelector('#home')) {
+  if (document.querySelector('#home') && !wasSeen()) {
     const interactions = ['pointerdown', 'pointermove', 'scroll', 'keydown', 'touchstart'];
     const beginInvitation = () => {
       interactions.forEach(type => window.removeEventListener(type, beginInvitation));
       invitationTimer = setTimeout(() => {
-        if (!invitationShown && !document.hidden) open();
+        if (!wasSeen() && !document.hidden) open();
       }, 3500);
     };
     interactions.forEach(type => window.addEventListener(type, beginInvitation, {passive:true}));
@@ -229,3 +231,25 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   items.forEach(item => observer.observe(item));
 }
 
+
+// Color aura follows mouse movement only; no persistent animation loop.
+(() => {
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const aura = document.createElement('div');
+  aura.className = 'cursor-aura'; aura.setAttribute('aria-hidden', 'true');
+  document.body.append(aura);
+  let frame = 0, x = 0, y = 0;
+  const hide = () => aura.classList.remove('active');
+  window.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse') { hide(); return; }
+    x = event.clientX; y = event.clientY;
+    aura.classList.add('active');
+    if (!frame) frame = requestAnimationFrame(() => {
+      aura.style.transform = `translate3d(${x - 18}px, ${y - 18}px, 0)`;
+      frame = 0;
+    });
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+  enabled.addEventListener('change', hide);
+})();

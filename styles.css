@@ -321,3 +321,38 @@ button, input, select, textarea { font-family: inherit; }
 @keyframes winnerWiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){.discord-panel .winner-rainbow{animation:none;color:#7742a8;background:none}.winner-join{transition:none}}
 @media(max-width:380px){.winner-copy{padding:16px 10px 10px}.discord-modal{padding:10px}.discord-panel{max-height:calc(100dvh - 20px)}.winner-border{font-size:12px}}
+
+/* Local body and invitation fonts; existing display headings stay intact. */
+@font-face{font-family:'Digital Strip';src:url('fonts/digistrip.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Digital Strip';src:url('fonts/digistrip_b.ttf') format('truetype');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Digital Strip';src:url('fonts/digistrip_i.ttf') format('truetype');font-style:italic;font-display:swap}
+@font-face{font-family:'LDF Comic Sans';src:url('fonts/Ldfcomicsans-jj7l.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'LDF Comic Sans';src:url('fonts/Ldfcomicsansbold-zgma.ttf') format('truetype');font-weight:700 900;font-display:swap}
+body,.button,.button.bright,.button.outline,.button.dark,.marquee,.bio-quote,.staff-nameplate,.loader-core p,.hero-sticker small{font-family:'Digital Strip',sans-serif}
+.discord-panel,.discord-panel *{font-family:'LDF Comic Sans','Comic Sans MS',cursive!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero-copy,.page-hero>div,.section>div,.footer-lead>div{min-width:0}
+p,dd,.staff-nameplate,.role-card,.social-card small{overflow-wrap:anywhere}
+.member-bio{overflow-y:auto;overscroll-behavior:contain}
+.discord-panel{overscroll-behavior:contain}
+.cursor-aura{display:none;position:fixed;left:0;top:0;width:150px;height:150px;border-radius:50%;pointer-events:none;z-index:8999;opacity:0;background:radial-gradient(circle,hsl(var(--aura-hue,300) 100% 75% / .38),hsl(calc(var(--aura-hue,300) + 65) 100% 65% / .18) 38%,transparent 70%);transition:opacity .25s;will-change:transform}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-aura{display:block}.cursor-aura.active{opacity:1}}
+@media(max-width:1150px){.site-header{gap:14px}.site-header nav{gap:12px}.site-header nav a{font-size:12px}.brand{min-width:150px}}
+@media(max-width:900px){.site-header nav a{font-size:16px;min-height:48px}.menu-toggle{flex-shrink:0;min-width:44px;min-height:44px}.menu-toggle::before{content:'☰';color:white;font:28px/1 sans-serif}.menu-toggle[aria-expanded=true]::before{content:'×'}.site-header nav{max-height:calc(100dvh - 74px);overflow-y:auto}.hero{min-height:0}.hero-copy{padding-inline:24px}.section-head .text-link{white-space:normal}}
+@media(max-width:620px){
+ .section{padding:54px 20px}.hero-copy{padding-top:48px}.hero-copy>.eyebrow{line-height:1.7;letter-spacing:.035em}
+ .hero-title{font-size:clamp(40px,11.5vw,72px)!important}.page-hero h1{font-size:clamp(40px,11.5vw,72px)}
+ h2{font-size:clamp(32px,9vw,48px);overflow-wrap:anywhere}.footer-lead h2{font-size:clamp(40px,11.5vw,68px)}
+ .button-row{display:grid;grid-template-columns:minmax(0,1fr);max-width:360px}.button,.button.bright,.button.outline,.button.dark{width:100%;max-width:100%;font-size:14px;padding:20px 20px 26px;line-height:1.4}
+ .feature-card{padding:24px;min-height:320px}.feature-card strong{font-size:clamp(46px,14vw,70px)}
+ .social-card{min-width:0;padding:24px}.social-card strong{font-size:clamp(24px,8vw,36px)}
+ .filter{min-height:44px;padding:12px 14px}.bio-social a,.footer-connect a,.footer-bottom nav a{min-height:44px;display:inline-flex;align-items:center}
+ .member-close{width:44px;height:44px}.staff-nameplate{gap:8px;flex-wrap:wrap}.archive-item{padding:20px}.calendar-frame{height:510px}
+ .discord-modal{padding:12px}.discord-panel{max-width:100%;max-height:calc(100dvh - 24px);border-width:4px}.discord-panel .discord-close{width:44px;height:44px;margin-bottom:-50px;z-index:5}
+ .winner-copy{padding:22px 12px 16px}.discord-panel .winner-rainbow{font-size:clamp(18px,5.3vw,30px);letter-spacing:-.045em;overflow-wrap:anywhere}.discord-panel .winner-won{font-size:clamp(34px,10vw,60px)}.discord-panel .discord-later{min-height:44px;font-size:14px}.winner-join{min-height:48px}
+}
+@media(hover:none){.member-card:not(.is-open):hover .member-bio{opacity:0;visibility:hidden;transform:translateY(15px)}}
+
+/* Quiet desktop cursor ring. */
+.cursor-aura{width:36px;height:36px;background:none;border:1.5px solid #9cde9d;box-shadow:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-aura.active{opacity:.65}}
