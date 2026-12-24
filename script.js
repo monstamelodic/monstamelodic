@@ -166,7 +166,7 @@ if (discordButtons.length) {
         <span class="winner-arrow" aria-hidden="true">⬇</span>
         <a class="winner-join" href="${discordInvite}" target="_blank" rel="noopener noreferrer">JOIN US!!!!</a>
         <p class="winner-threat">OR.... OR...... <em>suffer....</em><br><strong>MUAHAAHHAHAHAH!!!!</strong></p>
-        <button class="discord-later" type="button" data-discord-close>Maybe later…</button>
+        <button class="discord-later" type="button" data-discord-close>NO I HATE KAIGAI IDOLS GRRRR GRRR GRR!!!</button>
       </div>
       <div class="winner-border" aria-hidden="true">Winner! Winner! Winner! Winner! Winner! Winner!</div>
     </div>`;
