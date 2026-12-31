@@ -323,12 +323,12 @@ button, input, select, textarea { font-family: inherit; }
 @media(max-width:380px){.winner-copy{padding:16px 10px 10px}.discord-modal{padding:10px}.discord-panel{max-height:calc(100dvh - 20px)}.winner-border{font-size:12px}}
 
 /* Local body and invitation fonts; existing display headings stay intact. */
-@font-face{font-family:'Digital Strip';src:url('fonts/digistrip.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Digital Strip';src:url('fonts/digistrip_b.ttf') format('truetype');font-weight:700 900;font-display:swap}
-@font-face{font-family:'Digital Strip';src:url('fonts/digistrip_i.ttf') format('truetype');font-style:italic;font-display:swap}
-@font-face{font-family:'LDF Comic Sans';src:url('fonts/Ldfcomicsans-jj7l.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'LDF Comic Sans';src:url('fonts/Ldfcomicsansbold-zgma.ttf') format('truetype');font-weight:700 900;font-display:swap}
-body,.button,.button.bright,.button.outline,.button.dark,.marquee,.bio-quote,.staff-nameplate,.loader-core p,.hero-sticker small{font-family:'Digital Strip',sans-serif}
+@font-face{font-family:'Digital Strip';src:url('digistrip.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Digital Strip';src:url('digistrip_b.ttf') format('truetype');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Digital Strip';src:url('digistrip_i.ttf') format('truetype');font-style:italic;font-display:swap}
+@font-face{font-family:'LDF Comic Sans';src:url('Ldfcomicsans-jj7l.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'LDF Comic Sans';src:url('Ldfcomicsansbold-zgma.ttf') format('truetype');font-weight:700 900;font-display:swap}
+
 .discord-panel,.discord-panel *{font-family:'LDF Comic Sans','Comic Sans MS',cursive!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hero-copy,.page-hero>div,.section>div,.footer-lead>div{min-width:0}
@@ -356,3 +356,41 @@ p,dd,.staff-nameplate,.role-card,.social-card small{overflow-wrap:anywhere}
 /* Quiet desktop cursor ring. */
 .cursor-aura{width:36px;height:36px;background:none;border:1.5px solid #9cde9d;box-shadow:none}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-aura.active{opacity:.65}}
+
+/* Haunted paper, neon edges, and quiet green digital debris. */
+body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;background:url('paper-grit.svg') repeat;opacity:.15}
+
+
+
+.feature-card,.news-tile,.social-card,.archive-item{--edge-glow:#a759ee; border:1px solid #c5b8ff88;box-shadow:0 0 5px #c5b8ff25,0 0 23px color-mix(in srgb,var(--edge-glow) 23%,transparent),inset 0 0 16px #c5b8ff0d;transition:box-shadow .25s,transform .25s,border-color .25s}
+.feature-pink,.social-card:nth-child(even){--edge-glow:#ef58e5}
+.feature-pink{border-color:#ffb4f29c}
+.feature-card:hover,.feature-card:focus-visible,.news-tile:hover,.social-card:hover,.archive-item:hover{border-color:#c5b8ff;box-shadow:0 0 8px #c5b8ff55,0 0 30px color-mix(in srgb,var(--edge-glow) 35%,transparent),inset 0 0 18px #c5b8ff16}
+/* Blend the rectangular artwork into its card on Safari as well as desktop. */
+.feature-symbol{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse,#000 38%,transparent 72%);mask-image:radial-gradient(ellipse,#000 38%,transparent 72%)}
+.hero-sticker img,.portrait-placeholder img{-webkit-mask-image:radial-gradient(ellipse,#000 38%,transparent 73%);mask-image:radial-gradient(ellipse,#000 38%,transparent 73%)}
+.split-intro{margin:42px clamp(12px,2.6vw,44px);padding:clamp(64px,7vw,110px) clamp(24px,5vw,80px);position:relative;isolation:isolate;background-color:#fcfaf6;background-image:url('edge-stains.svg'),url('paper-grit.svg'),repeating-linear-gradient(0deg,transparent 0 31px,#806d9220 32px,transparent 33px);background-size:100% 100%,450px 450px,auto;border:1px solid #d4c9bb;box-shadow:2px 7px 0 #08050f66,0 16px 32px #0005;border-radius:3px 8px 5px 2px}
+.split-intro::before,.split-intro::after{content:"";position:absolute;top:-16px;width:clamp(65px,10vw,125px);height:34px;background:linear-gradient(110deg,#d3d6b7b8,#f2e9c9b8 50%,#c8ccafb0);border:1px solid #fff4;box-shadow:0 2px 3px #0002;pointer-events:none;z-index:2;bottom:auto;right:auto}
+.split-intro::before{left:8%;transform:rotate(-9deg)}
+.split-intro::after{right:8%;left:auto;transform:rotate(8deg)}
+.discord-panel{position:relative;background:#fcfaf6;overflow:visible;border:3px solid #d4c9bb;box-shadow:0 0 0 1px #c5b8ff77,0 0 24px #a759ee44,7px 12px 0 #10092199;max-height:calc(100dvh - 56px)}
+.discord-panel::before{content:"";display:block;position:absolute;top:-17px;left:calc(50% - 55px);width:110px;height:32px;background:#e7dfb9bd;border:1px solid #fff5;transform:rotate(-6deg);z-index:6;pointer-events:none;box-shadow:0 2px 3px #0002}
+.winner-copy{background-image:url('edge-stains.svg'),url('paper-grit.svg'),repeating-linear-gradient(0deg,transparent 0 31px,#806d9214 32px,transparent 33px);background-size:100% 100%,400px 400px,auto}
+.discord-panel{overflow-y:auto;overflow-x:hidden}
+.discord-panel,.discord-panel *{font-family:'LDF Comic Sans','Comic Sans MS',sans-serif!important}
+.widget-shell{min-width:0;max-width:100%;padding:clamp(12px,2vw,24px);border:1px solid #c5b8ff77;border-radius:12px;background:#211739;box-shadow:0 0 22px #a759ee24;color:#fcf9f5;color-scheme:dark;overflow:hidden}
+.status-widget{margin-bottom:30px}.chat-widget{margin-top:32px}
+ws-widget{display:block;width:100%;max-width:100%;min-width:0}
+.widget-shell iframe{display:block;width:100%;max-width:100%;border:0}
+@media(max-width:620px){.split-intro{padding:58px 22px;gap:28px}.split-intro::before,.split-intro::after{height:28px;top:-13px}.feature-symbol{width:clamp(125px,42vw,190px);right:1%;top:10%}.feature-card{box-shadow:0 0 17px #a759ee35;min-height:300px}.feature-card strong{font-size:clamp(40px,12.5vw,65px);letter-spacing:-.065em}.member-visual{height:auto;aspect-ratio:4/5}.member-toggle{min-height:100%;position:absolute;inset:0}.discord-panel{max-height:calc(100dvh - 40px);width:min(540px,100%)}.discord-modal{padding:20px 12px}.winner-copy{padding-top:24px}.widget-shell{padding:10px}.status-widget{margin-bottom:24px}}
+
+
+/* Restore the original site typography; Comic Sans is scoped to the invitation. */
+body{font-family:'Creato Display',sans-serif}
+/* The supplied notebook image is used directly, with a pale wash for legibility. */
+.split-intro{background-color:#fcf9f5;background-image:linear-gradient(#fffaf5b8,#fffaf5b8),url('notebook-paper.webp');background-size:100% 100%,100% 100%;background-repeat:no-repeat;border-color:#cbbdab}
+.winner-copy{background-image:linear-gradient(#fffaf5c9,#fffaf5c9),url('notebook-paper.webp');background-size:100% 100%,100% 100%;background-repeat:no-repeat}
+/* Override the provider's initial zero-sized iframe host before it reports its size. */
+.chat-widget ws-widget[data-embed="iframe"]{display:block;width:100%;height:520px;max-width:100%}
+.chat-widget ws-widget iframe{width:100%;height:100%;display:block;border:0}
+@media(max-width:620px){.chat-widget ws-widget[data-embed="iframe"]{height:480px}}
